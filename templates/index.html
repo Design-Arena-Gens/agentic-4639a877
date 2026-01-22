@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Obfuscator - الذئب الأبيض</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(20, 20, 40, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header .credits {
+            font-size: 1.1em;
+            color: #00ff88;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #00ccff;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 250px;
+            padding: 15px;
+            background: rgba(10, 10, 30, 0.8);
+            border: 2px solid rgba(0, 204, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00ccff;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 15px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #000;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .file-input-label:hover {
+            transform: scale(1.02);
+        }
+
+        .slider-container {
+            margin: 20px 0;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 204, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #00ccff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #00ccff;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 1.2em;
+            color: #00ff88;
+            margin-top: 10px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #00ccff;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .obfuscate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 0, 128, 0.3);
+        }
+
+        .obfuscate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 0, 128, 0.5);
+        }
+
+        .obfuscate-btn:active {
+            transform: translateY(0);
+        }
+
+        .obfuscate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .status.success {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .status.error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff6666;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9em;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .processing {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐺 Python Obfuscator 2026</h1>
+            <div class="credits">الذئب الأبيض @j49_c</div>
+        </div>
+
+        <form id="obfuscateForm">
+            <div class="form-group">
+                <label>📂 اختر ملف Python أو الصق الكود:</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept=".py">
+                    <label for="fileInput" class="file-input-label">
+                        اختر ملف .py
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <textarea id="sourceCode" placeholder="# أو الصق كود Python هنا...
+print('Hello, World!')"></textarea>
+            </div>
+
+            <div class="form-group slider-container">
+                <label>🔢 عدد طبقات التشويش (10-200):</label>
+                <input type="range" id="layersSlider" min="10" max="200" value="50">
+                <div class="slider-value"><span id="layersValue">50</span> طبقة</div>
+            </div>
+
+            <div class="form-group">
+                <label>⚙️ الخيارات المتقدمة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="useJunk" checked>
+                        <label for="useJunk">إضافة Junk Code (كود وهمي)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="useControlFlow" checked>
+                        <label for="useControlFlow">Control Flow Flattening</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="useStringEnc" checked>
+                        <label for="useStringEnc">تشفير النصوص (String Encryption)</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="obfuscate-btn">
+                🔐 تشويش وتحميل
+            </button>
+        </form>
+
+        <div id="status" class="status"></div>
+
+        <div class="footer">
+            <p>أداة تشويش Python قوية بدون مكتبات خارجية</p>
+            <p>Powered by الذئب الأبيض @j49_c | 2026</p>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const sourceCode = document.getElementById('sourceCode');
+        const layersSlider = document.getElementById('layersSlider');
+        const layersValue = document.getElementById('layersValue');
+        const form = document.getElementById('obfuscateForm');
+        const status = document.getElementById('status');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    sourceCode.value = e.target.result;
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        layersSlider.addEventListener('input', function(e) {
+            layersValue.textContent = e.target.value;
+        });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const code = sourceCode.value.trim();
+            if (!code) {
+                showStatus('الرجاء إدخال كود Python أو اختيار ملف', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('source_code', code);
+            formData.append('layers', layersSlider.value);
+            formData.append('use_junk', document.getElementById('useJunk').checked);
+            formData.append('use_control_flow', document.getElementById('useControlFlow').checked);
+            formData.append('use_string_enc', document.getElementById('useStringEnc').checked);
+
+            const btn = form.querySelector('.obfuscate-btn');
+            btn.disabled = true;
+            btn.classList.add('processing');
+            btn.textContent = '⚙️ جاري التشويش...';
+
+            try {
+                const response = await fetch('/obfuscate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'obfuscated.py';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+
+                    showStatus('✅ تم التشويش بنجاح! جاري تحميل الملف...', 'success');
+                } else {
+                    const error = await response.json();
+                    showStatus('❌ خطأ: ' + error.error, 'error');
+                }
+            } catch (error) {
+                showStatus('❌ خطأ في الاتصال: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('processing');
+                btn.textContent = '🔐 تشويش وتحميل';
+            }
+        });
+
+        function showStatus(message, type) {
+            status.textContent = message;
+            status.className = 'status ' + type;
+            status.style.display = 'block';
+
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
